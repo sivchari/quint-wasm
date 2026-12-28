@@ -1,0 +1,14 @@
+version: 2
+project_name: quint-wasm
+
+builds:
+  - skip: true
+
+changelog:
+  sort: asc
+
+release:
+  use_existing_draft: true
+  extra_files:
+    - glob: build/quint.wasm
+    - glob: build/SHA256SUMS

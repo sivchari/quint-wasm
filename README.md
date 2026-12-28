@@ -56,8 +56,7 @@ Lodash structural comparison in place of Node's isDeepStrictEqual.
 
 ## Distribution
 
-`make release` creates `dist/quint.wasm` and `dist/SHA256SUMS`. A pushed
-v-prefixed tag publishes both files on GitHub after the tests pass.
+`make release` creates `dist/quint.wasm` and `dist/SHA256SUMS`. Merging the tagpr release pull request publishes both files on GitHub after the tests pass.
 
 Upstream projects: [Quint](https://github.com/quint-co/quint) and
 [Javy](https://github.com/bytecodealliance/javy).
