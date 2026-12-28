@@ -1,0 +1,21 @@
+{
+  "name": "quint-wasm",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@informalsystems/quint": "0.35.1",
+    "assert": "2.1.0",
+    "events": "3.3.0",
+    "os-browserify": "0.3.0",
+    "path-browserify": "1.0.1",
+    "process": "0.11.10",
+    "util": "0.12.5",
+    "lodash": "4.17.23"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
