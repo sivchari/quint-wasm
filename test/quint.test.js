@@ -6,10 +6,8 @@ const { tmpdir } = require('node:os')
 const { join } = require('node:path')
 
 function run(request) {
-  const [program, ...args] = process.env.QUINT_RUNNER
-    ? [process.env.QUINT_RUNNER]
-    : [process.execPath, '--disable-warning=ExperimentalWarning', 'scripts/run.js']
-  return JSON.parse(execFileSync(program, args, { input: JSON.stringify(request) }))
+  const args = ['--disable-warning=ExperimentalWarning', 'scripts/run.js']
+  return JSON.parse(execFileSync(process.execPath, args, { input: JSON.stringify(request) }))
 }
 
 const counter = `module counter {
