@@ -1,24 +1,21 @@
 # quint-wasm
 
 Run the Quint 0.35.1 TypeScript parser, type checker and simulator as a WASI
-Preview 1 command. Javy embeds QuickJS in the module. The generated Go package
-runs the same command through wasm2go without Node.js or a separate Wasm runtime.
+Preview 1 command. Javy embeds QuickJS in the module.
 
 ## Build and test
 
-Use Node.js 24, npm, Go 1.27 or later, make, curl, gzip and shasum on Linux
+Use Node.js 24, npm, make, curl, gzip and shasum on Linux
 or macOS (arm64 or x86-64). The Makefile downloads and verifies Javy 9.1.0.
 
 ```sh
 npm ci --ignore-scripts
 make test
-make test-go
 make release
 ```
 
 The tests compare ITF states and variables with the official Quint CLI using
-the TypeScript backend. Run `make generate` before building Go code in a fresh
-checkout. Generated files live in `generated/` and are excluded from Git.
+the TypeScript backend.
 
 ## Run a specification
 
@@ -33,7 +30,6 @@ node scripts/run.js <<'JSON'
 JSON
 ```
 
-After `make test-go`, use `dist/runner` in place of `node scripts/run.js`.
 The example returns `status: "violation"` after two increments. Inspect
 `traces[0].states` for the state sequence, `mbt::actionTaken` and
 `mbt::nondetPicks`. Operations report diagnostics in `errors` with status
@@ -60,11 +56,8 @@ Lodash structural comparison in place of Node's isDeepStrictEqual.
 
 ## Distribution
 
-`make release` creates `dist/quint.wasm`, `dist/quint_wasm2go.tar.gz` and
-`dist/SHA256SUMS`. The archive contains the generated package files for
-`github.com/sivchari/quintwasm2go`, including embedded data. Keep the files
-together. A pushed v-prefixed tag publishes the tested artifacts on GitHub.
+`make release` creates `dist/quint.wasm` and `dist/SHA256SUMS`. A pushed
+v-prefixed tag publishes both files on GitHub after the tests pass.
 
-Upstream projects: [Quint](https://github.com/quint-co/quint),
-[Javy](https://github.com/bytecodealliance/javy) and
-[wasm2go](https://github.com/goccy/wasm2go).
+Upstream projects: [Quint](https://github.com/quint-co/quint) and
+[Javy](https://github.com/bytecodealliance/javy).
