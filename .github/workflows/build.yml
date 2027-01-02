@@ -16,6 +16,7 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - run: rustup target add wasm32-wasip1
       - run: npm ci --ignore-scripts
       - run: make test
       - run: make release
@@ -24,4 +25,5 @@ jobs:
           name: quint-wasm
           path: |
             dist/quint.wasm
+            dist/evaluator.wasm
             dist/SHA256SUMS
