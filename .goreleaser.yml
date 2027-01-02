@@ -11,4 +11,5 @@ release:
   use_existing_draft: true
   extra_files:
     - glob: build/quint.wasm
+    - glob: build/evaluator.wasm
     - glob: build/SHA256SUMS

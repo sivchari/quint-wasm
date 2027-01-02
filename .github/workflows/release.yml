@@ -46,6 +46,7 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - run: rustup target add wasm32-wasip1
       - run: npm ci --ignore-scripts
       - run: make test release
       - run: |
